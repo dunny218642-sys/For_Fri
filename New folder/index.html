@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Friend Page</title>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#141e30,#243b55);
+        font-family:Arial, sans-serif;
+        overflow:hidden;
+    }
+
+    .box{
+        text-align:center;
+        background:rgba(255,255,255,0.1);
+        padding:40px;
+        border-radius:20px;
+        backdrop-filter:blur(10px);
+        box-shadow:0 0 20px rgba(0,0,0,0.4);
+        animation:fadeIn 1.5s ease;
+    }
+
+    h1{
+        color:white;
+        margin-bottom:25px;
+        font-size:32px;
+    }
+
+    button{
+        padding:15px 35px;
+        font-size:18px;
+        border:none;
+        border-radius:50px;
+        background:#ff4b91;
+        color:white;
+        cursor:pointer;
+        transition:0.3s;
+        box-shadow:0 0 15px rgba(255,75,145,0.6);
+    }
+
+    button:hover{
+        transform:scale(1.1);
+        background:#ff2d78;
+        box-shadow:0 0 25px rgba(255,75,145,1);
+    }
+
+    .loading{
+        margin-top:20px;
+        color:white;
+        display:none;
+        font-size:18px;
+    }
+
+    @keyframes fadeIn{
+        from{
+            opacity:0;
+            transform:translateY(30px);
+        }
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>If you are my real friend,<br>Click that! 💖</h1>
+
+    <button onclick="goPage()">Click Me</button>
+
+    <div class="loading" id="loadingText">
+        Opening next page...
+    </div>
+</div>
+
+<script>
+    function goPage(){
+
+        document.getElementById("loadingText").style.display = "block";
+
+        setTimeout(function(){
+            window.location.href = "secondPage.html";
+        },1500);
+
+    }
+</script>
+
+</body>
+</html>

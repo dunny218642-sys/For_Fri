@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Flying Text Effect</title>
+
+<style>
+
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    height:100vh;
+    font-family:Arial, sans-serif;
+}
+
+/* Flying Text */
+.fly{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:40px;
+    font-weight:bold;
+    white-space:nowrap;
+    text-shadow:
+        0 0 10px #ff4d6d,
+        0 0 20px #ff4d6d,
+        0 0 40px #ff4d6d;
+    animation:move linear infinite;
+}
+
+/* Flying Animation */
+@keyframes move{
+
+    0%{
+        transform:translateX(-200px) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    50%{
+        transform:translateX(50vw) translateY(-50px) rotate(10deg);
+    }
+
+    100%{
+        transform:translateX(120vw) rotate(-10deg);
+        opacity:0;
+    }
+}
+
+/* Background Stars */
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:blink 1s infinite alternate;
+}
+
+@keyframes blink{
+    from{
+        opacity:0.2;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+
+/* Create Flying Text */
+for(let i = 0; i < 25; i++){
+
+    const text = document.createElement("div");
+
+    text.className = "fly";
+
+    text.innerHTML = "Fuck You 🚀";
+
+    text.style.top = Math.random() * window.innerHeight + "px";
+
+    text.style.left = "-200px";
+
+    text.style.fontSize = (20 + Math.random() * 50) + "px";
+
+    text.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+    text.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(text);
+}
+
+/* Create Stars */
+for(let i = 0; i < 150; i++){
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.top = Math.random() * window.innerHeight + "px";
+
+    star.style.left = Math.random() * window.innerWidth + "px";
+
+    star.style.animationDuration = (0.5 + Math.random() * 2) + "s";
+
+    document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
